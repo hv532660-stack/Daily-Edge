@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/root" android:layout_width="match_parent" android:layout_height="match_parent"
+    android:orientation="vertical">
+    <FrameLayout android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1">
+        <ImageView android:id="@+id/vbg" android:layout_width="match_parent" android:layout_height="match_parent" android:scaleType="centerCrop"/>
+        <View android:layout_width="match_parent" android:layout_height="match_parent" android:background="#66000000"/>
+        <LinearLayout android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical" android:padding="14dp">
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:fontFamily="serif" android:text="TODAY’S WORD" android:textColor="#E6C36A" android:textSize="10sp" android:textStyle="bold"/>
+            <TextView android:id="@+id/verse" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="3dp" android:fontFamily="serif" android:textColor="#FFFFFF" android:textSize="14sp" android:textStyle="italic" android:maxLines="3" android:ellipsize="end"/>
+            <TextView android:id="@+id/ref" android:layout_width="wrap_content" android:layout_height="wrap_content" android:fontFamily="serif" android:textColor="#E8E0C8" android:textSize="11sp"/>
+        </LinearLayout>
+    </FrameLayout>
+    <FrameLayout android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1">
+        <ImageView android:id="@+id/tbg" android:layout_width="match_parent" android:layout_height="match_parent" android:scaleType="centerCrop"/>
+        <View android:layout_width="match_parent" android:layout_height="match_parent" android:background="#66000000"/>
+        <LinearLayout android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical" android:padding="14dp" android:gravity="center_vertical">
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:fontFamily="serif" android:text="TODAY’S TACTIC" android:textColor="#E6C36A" android:textSize="10sp" android:textStyle="bold"/>
+            <TextView android:id="@+id/ttl" android:layout_width="match_parent" android:layout_height="wrap_content" android:fontFamily="serif" android:textColor="#FFFFFF" android:textSize="17sp" android:textStyle="bold" android:maxLines="1" android:ellipsize="end"/>
+            <TextView android:id="@+id/who" android:layout_width="wrap_content" android:layout_height="wrap_content" android:fontFamily="serif" android:textColor="#E8E0C8" android:textSize="11sp"/>
+        </LinearLayout>
+    </FrameLayout>
+</LinearLayout>
