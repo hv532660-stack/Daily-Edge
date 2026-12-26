@@ -9,14 +9,22 @@ import android.widget.RemoteViews
 
 class DailyWidget : AppWidgetProvider() {
     override fun onUpdate(ctx: Context, m: AppWidgetManager, ids: IntArray) {
-        val i = Data.today()
+        render(ctx, m, ids)
+        val pr = goAsync()
+        Thread {
+            try { Data.refresh(ctx); render(ctx, m, ids) } catch (e: Exception) { } finally { pr.finish() }
+        }.start()
+    }
+
+    private fun render(ctx: Context, m: AppWidgetManager, ids: IntArray) {
+        val e = Data.today(ctx)
         val v = RemoteViews(ctx.packageName, R.layout.widget)
-        v.setTextViewText(R.id.verse, "“" + Data.verses[i][0] + "”")
-        v.setTextViewText(R.id.ref, Data.verses[i][1])
-        v.setTextViewText(R.id.ttl, Data.tactics[i][0])
-        v.setTextViewText(R.id.who, Data.tactics[i][1] + " · tap to read")
-        v.setImageViewResource(R.id.vbg, Data.pick(ctx, "img_verse", R.drawable.bg_verse))
-        v.setImageViewResource(R.id.tbg, Data.pick(ctx, "img_t$i", Data.fallback[i]))
+        v.setTextViewText(R.id.verse, "“" + Data.s(e, "v") + "”")
+        v.setTextViewText(R.id.ref, Data.s(e, "r"))
+        v.setTextViewText(R.id.ttl, Data.s(e, "t"))
+        v.setTextViewText(R.id.who, Data.s(e, "n") + " · tap to read")
+        v.setImageViewResource(R.id.vbg, Data.img(ctx, "img_verse", R.drawable.bg_verse))
+        v.setImageViewResource(R.id.tbg, Data.tImg(ctx, Data.s(e, "f")))
         val pi = PendingIntent.getActivity(ctx, 0, Intent(ctx, ReadActivity::class.java),
             PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE)
         v.setOnClickPendingIntent(R.id.root, pi)
